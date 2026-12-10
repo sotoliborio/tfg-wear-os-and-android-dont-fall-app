@@ -41,7 +41,7 @@ La rama de recuperación conserva el proyecto Java y migra la configuración a *
 
 Para una demo, usa emuladores Android y Wear OS emparejados, con ambos APK firmados con la misma clave. Empieza por el aviso simulado del móvil y la pantalla de sensores del reloj. Comprueba después el canal de mensajes. No hacen falta contactos reales ni simular físicamente una caída.
 
-**Estado:** migración preparada; compilación completa, instalación y prueba de la comunicación pendientes de verificación. No se presentan cifras de precisión ni se distribuyen APK de producción.
+**Estado:** GitHub Actions ha compilado los APK de depuración de Android y Wear OS y ha ejecutado las pruebas unitarias. La instalación y la comunicación entre dispositivos aún no se han probado. No se presentan cifras de precisión ni se distribuyen APK de producción.
 
 ## Créditos
 

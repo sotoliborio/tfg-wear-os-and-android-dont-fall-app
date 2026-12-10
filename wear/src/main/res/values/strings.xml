@@ -34,6 +34,6 @@
     <string name="sensor_fall_detected">A fall was detected.</string>
     <string name="sensor_fall_possible">Possible fall detected, are you OK?</string>
     <string name="sensor_moviment_detected">Moviment detected.</string>
-    <string name="sensor_alert_sent">A fall was detected, we are calling an emergency phone!</string>
+    <string name="demo_alert">Alerta de demostración sin llamada.</string>
     <string name="sensor_monitoring">Monitoring activity!</string>
 </resources>

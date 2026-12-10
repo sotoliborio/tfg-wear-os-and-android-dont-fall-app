@@ -1,0 +1,26 @@
+name: Compilar Android y Wear OS
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Preparar JDK 17 y Android SDK 35
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compilar ambos módulos y ejecutar las pruebas unitarias
+        run: ./gradlew --no-daemon :mobile:assembleDebug :wear:assembleDebug :mobile:testDebugUnitTest :mobile:assembleDebugAndroidTest

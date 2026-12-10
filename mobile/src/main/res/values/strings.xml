@@ -10,4 +10,6 @@
 
     <string name="type_here">Type Here</string>
     <string name="search_view">Search View</string>
+    <string name="demo_test_alert">Simular aviso</string>
+    <string name="demo_alert">Aviso de demostración. No se ha realizado ninguna llamada.</string>
 </resources>

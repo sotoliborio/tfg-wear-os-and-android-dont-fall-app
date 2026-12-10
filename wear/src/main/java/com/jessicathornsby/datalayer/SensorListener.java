@@ -10,15 +10,14 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.media.MediaPlayer;
-import android.net.Uri;
 import android.os.Bundle;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.speech.RecognizerIntent;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import android.view.Menu;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -70,7 +69,6 @@ public class SensorListener extends Activity implements SensorEventListener  {
 
     String[] permissions = new String[] {
             Manifest.permission.READ_CONTACTS,
-            Manifest.permission.CALL_PHONE,
             Manifest.permission.RECORD_AUDIO
     };
 
@@ -373,10 +371,9 @@ public class SensorListener extends Activity implements SensorEventListener  {
         }*/
 
         //sendMail(confData.getEmail(), getResources().getString(R.string.email_alert_subject), getResources().getString(R.string.email_alert_body)+" ("+confData.getName()+") ("+confData.getAddress()+")" );
-        makeAlertCall("655851411");
 
         if(log_active){
-            txtDetail.setText("(Alerta enviado) "+"\n"+txtDetail.getText(), TextView.BufferType.SPANNABLE);
+            txtDetail.setText("(Alerta simulada) "+"\n"+txtDetail.getText(), TextView.BufferType.SPANNABLE);
         }
     }
 
@@ -501,17 +498,6 @@ public class SensorListener extends Activity implements SensorEventListener  {
     }
 
 
-    /**
-     * Pass a phone number, and call a CALL_INTENT
-     * @param phone
-     */
-    @SuppressLint("MissingPermission")
-    private void makeAlertCall(String phone){
-        String uri = "tel:" + phone.trim() ;
-        Intent intent = new Intent(Intent.ACTION_CALL);
-        intent.setData(Uri.parse(uri));
-        startActivity(intent);
-    }
 
 
     /*

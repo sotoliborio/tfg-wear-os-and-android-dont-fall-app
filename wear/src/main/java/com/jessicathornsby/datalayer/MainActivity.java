@@ -4,16 +4,15 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Bundle;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import android.widget.Button;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.support.v4.content.LocalBroadcastManager;
-import android.support.wearable.activity.WearableActivity;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import android.app.Activity;
 import android.widget.TextView;
 import android.view.View;
 
@@ -27,7 +26,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 
-public class MainActivity extends WearableActivity {
+public class MainActivity extends Activity {
 
     private boolean m_foregroundServiceStarted;
     private Button btnOpenSensorListener;
@@ -42,14 +41,9 @@ public class MainActivity extends WearableActivity {
 
 
         btnOpenSensorListener.setOnClickListener(new View.OnClickListener() {
-            @SuppressLint("MissingPermission")
             @Override
             public void onClick(View v) {
-                String phone = "655851411";
-                String uri = "tel:" + phone.trim();
-                Intent intent = new Intent(Intent.ACTION_CALL);
-                intent.setData(Uri.parse(uri));
-                startActivity(intent);
+                startActivity(new Intent(MainActivity.this, SensorListener.class));
             }
         });
 

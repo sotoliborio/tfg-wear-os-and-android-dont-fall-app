@@ -10,7 +10,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.IBinder;
-import android.support.v4.app.NotificationCompat;
+import androidx.core.app.NotificationCompat;
 
 
 public class ForegroundService extends Service {
@@ -38,7 +38,7 @@ public class ForegroundService extends Service {
             notificationIntent.addCategory(Intent.CATEGORY_LAUNCHER);
 
             PendingIntent pendingIntent =
-                    PendingIntent.getActivity(this, 0, notificationIntent, 0);
+                    PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE);
 
             Notification notification =
                     new NotificationCompat.Builder(this.getApplicationContext(), CHANNEL)

@@ -14,7 +14,7 @@
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        app:layout_BoxedEdges="all">
+        app:layout_boxedEdges="all">
 
         <TextView
             android:id="@+id/text"
